@@ -79,7 +79,11 @@ Or manually download `checkpoints.pth` (~4.7 GB) from [Hugging Face](https://hug
 
 > For dataset preparation, please refer to [eval.md](eval.md).
 
-All evaluation scripts are in `scripts/`. Each supports environment-variable overrides:
+All three RetrieveVGGT evaluation scripts use up to **48 historical frames** by default.
+This includes one anchor (`ANCHOR=1`) and up to 47 retrieved frames (`TOP_K=47`).
+The budget excludes the current frame. To change the budget, set both variables,
+for example `TOP_K=23 ANCHOR=1 bash scripts/run_depth.sh` for 24 historical frames.
+When calling a Python evaluation entry point directly, use `--top_k` and `--anchor`.
 
 | Task | Script | Example |
 |------|--------|---------|

@@ -29,7 +29,7 @@ class KVRepository:
     def __init__(
         self,
         num_layers: int = 24,
-        top_k_frames: int = 46,
+        top_k_frames: int = 47,
         anchor_frames: int = 1,
         device: torch.device = None,
         # Segment Sampling

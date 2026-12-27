@@ -31,7 +31,7 @@ def get_args_parser():
                        help="list of sequences for evaluation")
     
     # RetrieveVGGT Query-Driven parameters
-    parser.add_argument("--top_k", type=int, default=46, help="number of top-k frames to retrieve")
+    parser.add_argument("--top_k", type=int, default=47, help="number of historical frames to retrieve in addition to the anchors")
     parser.add_argument("--anchor", type=int, default=1, help="number of anchor frames")
     parser.add_argument("--use_segment_sampling", action="store_true",
                        help="enable Segment Sampling")

@@ -62,7 +62,7 @@ def get_args_parser():
     parser.add_argument("--solve_pose", action="store_true", default=False)
     
     # RetrieveVGGT Query-Driven parameters
-    parser.add_argument("--top_k", type=int, default=46, help="number of top-k frames to retrieve")
+    parser.add_argument("--top_k", type=int, default=47, help="number of historical frames to retrieve in addition to the anchors")
     parser.add_argument("--anchor", type=int, default=1, help="number of anchor frames")
     parser.add_argument("--use_segment_sampling", action="store_true",
                        help="enable Segment Sampling")

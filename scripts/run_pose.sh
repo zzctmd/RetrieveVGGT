@@ -18,6 +18,8 @@ CKPT_PATH="${CKPT_PATH:-ckpt/checkpoints.pth}"
 RESULT_DIR="${RESULT_DIR:-eval_results/pose}"
 DATASET_LIST="${DATASETS:-tum_dynamic_s1_50 tum_dynamic_s1_200}"
 SIZE="${SIZE:-512}"
+TOP_K="${TOP_K:-47}"
+ANCHOR="${ANCHOR:-1}"
 
 # Check checkpoint
 if [ ! -f "$CKPT_PATH" ]; then
@@ -31,6 +33,7 @@ echo "========================================"
 echo "GPU: $GPU_ID"
 echo "Threshold: $THRESHOLD_MODE"
 echo "Datasets: $DATASET_LIST"
+echo "Top-K: $TOP_K, Anchor: $ANCHOR"
 echo "========================================"
 
 cd src/
@@ -46,6 +49,8 @@ for dataset in ${DATASET_LIST}; do
         --eval_dataset ${dataset} \
         --output_dir "$OUTPUT_DIR" \
         --size $SIZE \
+        --top_k "$TOP_K" \
+        --anchor "$ANCHOR" \
         --use_segment_sampling \
         --segment_threshold_mode "$THRESHOLD_MODE"
 
